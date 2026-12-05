@@ -1,13 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Student</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Add Student')
+
+@section('content')
 
     <h1>Register New Student</h1>
 
-    <a href="/students">Back to Student List</a>
+    <a href="{{ route('students.index') }}">Back to Student List</a>
 
     <br><br>
 
@@ -21,33 +20,14 @@
         </div>
     @endif
 
-    <form action="/students" method="POST">
+    <form action="{{ route('students.store') }}" method="POST">
 
         @csrf
 
-        <label>Name:</label><br>
-        <input type="text" name="name" value="{{ old('name') }}" required>
-        <br><br>
-
-        <label>Email:</label><br>
-        <input type="email" name="email" value="{{ old('email') }}" required>
-        <br><br>
-
-        <label>Phone:</label><br>
-        <input type="text" name="phone" value="{{ old('phone') }}" required>
-        <br><br>
-
-        <label>Address:</label><br>
-        <textarea name="address">{{ old('address') }}</textarea>
-        <br><br>
-
-        <label>Date of Birth:</label><br>
-        <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
-        <br><br>
+        @include('student._form')
 
         <button type="submit">Save Student</button>
 
     </form>
 
-</body>
-</html>
+@endsection

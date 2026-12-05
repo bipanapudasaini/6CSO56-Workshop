@@ -1,13 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student List</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Student List')
+
+@section('content')
+@if (session('success'))
+    <x-alert>
+        {{ session('success') }}
+    </x-alert>
+@endif
 
     <h1>Student List</h1>
 
-    <a href="/students/create">Add New Student</a>
+    <a href="{{ route('students.create') }}">Add New Student</a>
 
     <br><br>
 
@@ -35,19 +39,11 @@
                     <td>{{ $student->email }}</td>
                     <td>{{ $student->phone }}</td>
                     <td>
-                        <a href="/students/{{ $student->id }}">View</a>
-|
-<a href="/students/{{ $student->id }}/edit">Edit</a>
-|
+                        <a href="{{ route('students.show', $student) }}">View</a> |
 
-<form action="/students/{{ $student->id }}" method="POST" style="display:inline;">
-    @csrf
-    @method('DELETE')
+                        <a href="{{ route('students.edit', $student) }}">Edit</a> |
 
-    <button type="submit" onclick="return confirm('Are you sure you want to delete this student?')">
-        Delete
-    </button>
-</form>
+                        <x-delete-button :action="route('students.destroy', $student)" />
                     </td>
                 </tr>
             @endforeach
@@ -58,5 +54,4 @@
         <p>No students found.</p>
     @endif
 
-</body>
-</html>
+@endsection

@@ -1,13 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Student</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Edit Student')
+
+@section('content')
 
     <h1>Edit Student Details</h1>
 
-    <a href="/students">Back to Student List</a>
+    <a href="{{ route('students.index') }}">Back to Student List</a>
 
     <br><br>
 
@@ -21,34 +20,15 @@
         </div>
     @endif
 
-    <form action="/students/{{ $student->id }}" method="POST">
+    <form action="{{ route('students.update', $student) }}" method="POST">
 
         @csrf
         @method('PUT')
 
-        <label>Name:</label><br>
-        <input type="text" name="name" value="{{ old('name', $student->name) }}" required>
-        <br><br>
-
-        <label>Email:</label><br>
-        <input type="email" name="email" value="{{ old('email', $student->email) }}" required>
-        <br><br>
-
-        <label>Phone:</label><br>
-        <input type="text" name="phone" value="{{ old('phone', $student->phone) }}" required>
-        <br><br>
-
-        <label>Address:</label><br>
-        <textarea name="address">{{ old('address', $student->address) }}</textarea>
-        <br><br>
-
-        <label>Date of Birth:</label><br>
-        <input type="date" name="date_of_birth" value="{{ old('date_of_birth', $student->date_of_birth) }}">
-        <br><br>
+        @include('student._form')
 
         <button type="submit">Update Student</button>
 
     </form>
 
-</body>
-</html>
+@endsection

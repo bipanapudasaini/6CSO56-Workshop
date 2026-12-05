@@ -1,13 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Course List</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Course List')
+
+@section('content')
+@if (session('success'))
+    <x-alert>
+        {{ session('success') }}
+    </x-alert>
+@endif
 
     <h1>Course List</h1>
 
-    <a href="/courses/create">Add New Course</a>
+    <a href="{{ route('courses.create') }}">Add New Course</a>
 
     <br><br>
 
@@ -35,18 +39,11 @@
                     <td>{{ $course->course_code }}</td>
                     <td>{{ $course->credits ?? 'N/A' }}</td>
                     <td>
-                        <a href="/courses/{{ $course->id }}">View</a>
-                        |
-                        <a href="/courses/{{ $course->id }}/edit">Edit</a>
-                        |
-                        <form action="/courses/{{ $course->id }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
+                        <a href="{{ route('courses.show', $course) }}">View</a> |
 
-                            <button type="submit" onclick="return confirm('Are you sure you want to delete this course?')">
-                                Delete
-                            </button>
-                        </form>
+                        <a href="{{ route('courses.edit', $course) }}">Edit</a> |
+
+                        <x-delete-button :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>
             @endforeach
@@ -57,5 +54,4 @@
         <p>No courses found.</p>
     @endif
 
-</body>
-</html>
+@endsection

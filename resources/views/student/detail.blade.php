@@ -1,13 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Details</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Student Details')
+
+@section('content')
 
     <h1>Student Details</h1>
 
-    <a href="/students">Back to Student List</a>
+    <a href="{{ route('students.index') }}">Back to Student List</a>
 
     <hr>
 
@@ -21,11 +20,12 @@
 
     <p><strong>Address:</strong> {{ $student->address ?? 'Not provided' }}</p>
 
-    <p><strong>Date of Birth:</strong> {{ $student->date_of_birth ?? 'Not provided' }}</p>
+    <p><strong>Date of Birth:</strong> {{ $student->date_of_birth?->format('Y-m-d') ?? 'Not provided' }}</p>
+
+    <p><strong>Age:</strong> {{ $student->age ?? 'Not available' }}</p>
 
     <br>
 
-    <a href="/students/{{ $student->id }}/edit">Edit Student</a>
+    <a href="{{ route('students.edit', $student) }}">Edit Student</a>
 
-</body>
-</html>
+@endsection

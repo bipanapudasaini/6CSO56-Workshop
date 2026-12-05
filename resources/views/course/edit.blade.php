@@ -1,13 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Course</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Edit Course')
+
+@section('content')
 
     <h1>Edit Course Details</h1>
 
-    <a href="/courses">Back to Course List</a>
+    <a href="{{ route('courses.index') }}">Back to Course List</a>
 
     <br><br>
 
@@ -21,33 +20,15 @@
         </div>
     @endif
 
-    <form action="/courses/{{ $course->id }}" method="POST">
+    <form action="{{ route('courses.update', $course) }}" method="POST">
 
         @csrf
         @method('PUT')
 
-        <label>Course Name:</label><br>
-        <input type="text" name="name"
-            value="{{ old('name', $course->name) }}" required>
-        <br><br>
-
-        <label>Course Code:</label><br>
-        <input type="text" name="course_code"
-            value="{{ old('course_code', $course->course_code) }}" required>
-        <br><br>
-
-        <label>Description:</label><br>
-        <textarea name="description">{{ old('description', $course->description) }}</textarea>
-        <br><br>
-
-        <label>Credits:</label><br>
-        <input type="number" name="credits"
-            value="{{ old('credits', $course->credits) }}" min="1" max="100">
-        <br><br>
+        @include('course._form')
 
         <button type="submit">Update Course</button>
 
     </form>
 
-</body>
-</html>
+@endsection

@@ -1,13 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Course Details</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Course Details')
+
+@section('content')
 
     <h1>Course Details</h1>
 
-    <a href="/courses">Back to Course List</a>
+    <a href="{{ route('courses.index') }}">Back to Course List</a>
 
     <hr>
 
@@ -23,7 +22,6 @@
 
     <br>
 
-    <a href="/courses/{{ $course->id }}/edit">Edit Course</a>
+    <a href="{{ route('courses.edit', $course) }}">Edit Course</a>
 
-</body>
-</html>
+@endsection
